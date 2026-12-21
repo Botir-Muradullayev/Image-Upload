@@ -2,6 +2,7 @@ services:
     php:
         container_name: image_upload_php
         restart: unless-stopped
+        user: "${USER_ID:-1000}:${GROUP_ID:-1000}"
         build: ./docker/php
         volumes:
             - ./:/var/www/html
